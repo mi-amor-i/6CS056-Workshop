@@ -11,5 +11,11 @@ class Course extends Model
         'code',
         'description',
         'credits',
+        'user_id',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(\App\Models\User::class);
+    }
 }
