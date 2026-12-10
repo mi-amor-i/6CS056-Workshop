@@ -87,4 +87,20 @@ class CourseController extends Controller
             'credits' => 'required|integer|min:1|max:30',
         ];
     }
+
+    public function search(Request $request)
+    {
+        $search = $request->input('search', '');
+        $user   = $request->user();
+
+        $query = $user->role === 'admin'        
+            ? Course::query()
+            : $user->courses();
+
+        if (!empty($search)) {
+            $query->where('name', 'LIKE', '%' . $search . '%');
+        }
+
+        return response()->json($query->latest()->get());
+    }
 }
